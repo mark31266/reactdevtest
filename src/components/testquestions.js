@@ -262,12 +262,13 @@ const TestQuestions = () => {
   return (
     <Box
       id={"test_questions"}
-      className="p-6 bg-white rounded-lg shadow-md mt-6"
+      className="p-10 md:py-24 md:px-72 bg-white rounded-lg shadow-md mt-6 "
     >
-      <Heading mb={4}>Comprehensive Developer Test</Heading>
+      <div className="flex flex-col items-center"><Heading mb={10}>Comprehensive Developer Test</Heading></div>
+      <div className="flex flex-col items-left">
       {Object.keys(groupedQuestions).map((category, catIndex) => (
-        <Box key={catIndex} mb={10}>
-          <Heading size="md" color="teal.600" mb={4}>
+        <Box key={catIndex} mb={24} className="justify-left">
+          <Heading size="md" color="teal.600" mb={4} >
             {category} Questions
           </Heading>
           {groupedQuestions[category].map((q) => (
@@ -297,6 +298,7 @@ const TestQuestions = () => {
       <Button colorScheme="teal" onClick={handleSave}>
         Save Results
       </Button>
+      </div>
     </Box>
   );
 };

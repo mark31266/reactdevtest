@@ -1,12 +1,12 @@
 import React from "react";
 import Problem from "./problem";
-import { Box, Heading } from "@chakra-ui/react";
+import { Box, Grid, Heading } from "@chakra-ui/react";
 
 const problemsData = [
   {
     title: "Problem 1: Hamburger Menu",
     description: "Create a Hamburger Menu for Mobile",
-    image: "",
+    image: "..\public\images\image1.png",
   },
   {
     title: "Problem 2: UI",
@@ -28,16 +28,19 @@ const problemsData = [
 
 const ProblemsList = () => {
   return (
-    <Box id="attach_work" className="p-8 bg-gray-100">
-      <Heading mb={4}>Attach Your Work</Heading>
-      {problemsData.map((problem, index, image) => (
-        <Problem
-          key={index}
-          title={problem.title}
-          description={problem.description}
-          image={problem.image}
-        />
-      ))}
+    <Box id="attach_work" className="p-10 md:p-24 bg-neutral-50">
+      <div className="flex flex-col items-center"><Heading mb={10}>Attach Your Work</Heading></div>
+      <Grid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {problemsData.map((problem, index, image) => (
+          <Problem className="grid gap-20 items-center"
+            key={index}
+            image={problem.image}
+            title={problem.title}
+            description={problem.description}
+          />
+        ))}
+</Grid>
+      
     </Box>
   );
 };
